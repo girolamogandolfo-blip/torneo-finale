@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestione Torneo di Burraco</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <h1>Gestione Torneo di Burraco</h1>
+    <nav>
+      <button class="tab-btn" data-tab="giocatori">👥 Giocatori</button>
+      <button class="tab-btn" data-tab="coppie">👫 Coppie</button>
+      <button class="tab-btn" data-tab="partite">🏆 Partite</button>
+      <button class="tab-btn" data-tab="classifica">📊 Classifica</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Sezione Giocatori -->
+    <section id="giocatori" class="tab active">
+      <h2>Giocatori</h2>
+      <form id="form-giocatore" class="card">
+        <div class="row">
+          <label>Nome</label>
+          <input type="text" id="g-nome" required />
+        </div>
+        <div class="row">
+          <label>Cognome</label>
+          <input type="text" id="g-cognome" required />
+        </div>
+        <div class="row">
+          <label>Telefono</label>
+          <input type="text" id="g-telefono" />
+        </div>
+        <div class="row">
+          <label>Email</label>
+          <input type="email" id="g-email" />
+        </div>
+        <div class="actions">
+          <button type="submit">➕ Aggiungi giocatore</button>
+          <button type="button" id="refresh-giocatori">🔄 Aggiorna elenco</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h3>Elenco giocatori</h3>
+        <table id="table-giocatori">
+          <thead>
+            <tr>
+              <th>#</th><th>Nome</th><th>Cognome</th><th>Telefono</th><th>Email</th><th>Azioni</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sezione Coppie -->
+    <section id="coppie" class="tab">
+      <h2>Coppie</h2>
+      <form id="form-coppia" class="card">
+        <div class="row">
+          <label>Partecipante 1</label>
+          <select id="c-giocatore1" required></select>
+        </div>
+        <div class="row">
+          <label>Partecipante 2</label>
+          <select id="c-giocatore2" required></select>
+        </div>
+        <div class="actions">
+          <button type="submit">➕ Crea coppia</button>
+          <button type="button" id="refresh-coppie">🔄 Aggiorna elenco</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h3>Elenco coppie</h3>
+        <table id="table-coppie">
+          <thead>
+            <tr>
+              <th>#</th><th>Nome coppia</th><th>Giocatore 1</th><th>Giocatore 2</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sezione Partite -->
+    <section id="partite" class="tab">
+      <h2>Partite</h2>
+      <form id="form-partita" class="card">
+        <div class="row">
+          <label>Round</label>
+          <input type="number" id="p-round" min="1" value="1" required />
+        </div>
+        <div class="row">
+          <label>Coppia 1</label>
+          <select id="p-coppia1" required></select>
+        </div>
+        <div class="row">
+          <label>Coppia 2</label>
+          <select id="p-coppia2" required></select>
+        </div>
+        <div class="row">
+          <label>Punti coppia 1</label>
+          <input type="number" id="p-punti1" required />
+        </div>
+        <div class="row">
+          <label>Punti coppia 2</label>
+          <input type="number" id="p-punti2" required />
+        </div>
+        <div class="actions">
+          <button type="submit">📝 Registra partita</button>
+          <button type="button" id="refresh-partite">🔄 Aggiorna elenco</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h3>Storico partite</h3>
+        <table id="table-partite">
+          <thead>
+            <tr>
+              <th>Data</th><th>Round</th><th>Coppia 1</th><th>Punti</th><th>Coppia 2</th><th>Punti</th><th>Esito</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sezione Classifica -->
+    <section id="classifica" class="tab">
+      <h2>Classifica</h2>
+      <div class="actions mb">
+        <button type="button" id="refresh-classifica">🔄 Aggiorna classifica</button>
+      </div>
+      <div class="card">
+        <table id="table-classifica">
+          <thead>
+            <tr>
+              <th>#</th><th>Coppia</th><th>PG</th><th>V</th><th>Pareggi</th><th>Punti Tot.</th><th>Victory Points</th><th>Aggiornata</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© Torneo di Burraco • Webapp minimale • Supabase</small>
+  </footer>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

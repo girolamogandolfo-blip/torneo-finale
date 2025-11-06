@@ -1,0 +1,67 @@
+/* Tema semplice bianco/azzurro */
+:root{
+  --bg:#f9fbff;
+  --card:#ffffff;
+  --accent:#007bff;
+  --accent-2:#e6f0ff;
+  --text:#1f2a37;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:10;
+}
+h1{margin:0; padding:16px 20px; font-size:22px}
+nav{display:flex; gap:8px; padding:0 20px 16px 20px; flex-wrap:wrap}
+nav .tab-btn{
+  border:1px solid var(--border);
+  background:var(--card);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+nav .tab-btn.active, nav .tab-btn:hover{background:var(--accent-2); border-color:var(--accent)}
+main{max-width:1100px; margin:20px auto; padding:0 16px}
+.tab{display:none}
+.tab.active{display:block}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  margin:12px 0;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.row{display:flex; gap:12px; align-items:center; margin-bottom:10px}
+.row label{width:180px; color:var(--muted)}
+.row input, .row select{
+  flex:1; padding:10px; border:1px solid var(--border); border-radius:8px; background:#fff
+}
+.actions{display:flex; gap:10px; flex-wrap:wrap}
+.actions .danger{background:#fee2e2; border-color:#fecaca; color:#b91c1c}
+button{
+  border:1px solid var(--accent);
+  background:var(--accent);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+button.secondary{background:#fff; color:var(--accent)}
+button:disabled{opacity:.6; cursor:not-allowed}
+.mb{margin-bottom:12px}
+table{width:100%; border-collapse:collapse; font-size:14px}
+th, td{border-bottom:1px solid var(--border); padding:10px 8px; text-align:left}
+tbody tr:hover{background:var(--accent-2)}
+footer{padding:24px 16px; text-align:center; color:var(--muted)}
+.badge{display:inline-block; padding:2px 8px; border-radius:999px; background:var(--accent-2); color:#0546a8; font-size:12px}
